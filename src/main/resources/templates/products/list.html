@@ -8,8 +8,17 @@
 </head>
 <body>
 <div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5>Hello, <span th:text="${username}">username</span></h5>
+        <div>
+            <a class="btn btn-outline-success me-2" th:if="${username == 'anonymous'}" th:href="@{/login}">Đăng nhập</a>
+            <form th:if="${username != 'anonymous'}" th:action="@{/logout}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-outline-danger">Đăng xuất</button>
+            </form>
+        </div>
+    </div>
     <h1 class="mb-3">Danh sách sản phẩm</h1>
-    <a class="btn btn-primary mb-3" th:href="@{/products/new}">Thêm sản phẩm</a>
+    <a class="btn btn-primary mb-3" th:href="@{/products/add}">Thêm sản phẩm</a>
 
     <table class="table table-bordered table-striped">
         <thead>
